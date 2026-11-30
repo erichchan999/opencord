@@ -122,7 +122,7 @@ A request is stopped, and the thread told, when it hits one of these limits, set
 | `/model` | Choose the thread's model |
 | `/effort` | Choose how hard the model thinks: `off`, `low`, `high` or `max` |
 | `/agent` | Choose the OpenCode agent: `build` (the default) or `plan`, which proposes without editing files |
-| `/status` | Show the thread's settings, whether it is working and how full the context is |
+| `/status` | Show the thread's settings, whether it is working, how full the context is and which commit is running |
 | `/stop` | Same as `!stop` |
 | `/undo` | Take the last request out of the conversation, after asking. Files in the sandbox stay as they are. |
 | `/redo` | Bring back what `/undo` took back, until the next message |

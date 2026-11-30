@@ -76,6 +76,8 @@ services:
     env_file: [./secrets/bridge.env, ./secrets/shared.env]
     environment:
       OPENCODE_URL: "http://opencode-agent:4096"
+      # Shown by /status, so Discord can tell which commit is running.
+      OPENCORD_REVISION: "${OPENCORD_REVISION:-unknown}"
     networks: [bridge-net, bridge-egress]
     volumes:
       - bridge-data:/data

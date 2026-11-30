@@ -93,6 +93,8 @@ OPENCODE_URL = env("OPENCODE_URL", "http://opencode-agent:4096")
 OPENCODE_PASSWORD = env("OPENCODE_SERVER_PASSWORD")
 STATE_FILE = os.environ.get("STATE_FILE", "/data/threads.json")
 BASE_DIR = os.environ.get("BASE_DIR", "/work/sandbox")
+# The commit start.sh / start.ps1 deployed, shown by /status.
+REVISION = os.environ.get("OPENCORD_REVISION", "unknown")
 CHANNEL_IDS = set(map(str.strip, os.environ.get("DISCORD_CHANNEL_IDS", "").split(","))) - {""}
 MAX_CONCURRENT = number("MAX_CONCURRENT", 16, int)
 # Longest a request may work, not counting time spent waiting for a person to
@@ -924,6 +926,7 @@ command_buttons = commands.setup(
         ensure_session=live_session,
         run_command=run_command,
         open_thread=open_thread,
+        revision=REVISION,
     ),
 )
 

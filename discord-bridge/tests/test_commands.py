@@ -149,7 +149,7 @@ class Harness:
                 store=self.store, agent=self.agent, catalog=Catalog(), queue=self.queue,
                 compact_timeout=5, shell_timeout=600, home_of=home_of, stop_thread=stop_thread,
                 send=send, report_failure=report_failure, keep_typing=keep_typing, ensure_session=ensure_session,
-                run_command=run_command, open_thread=open_thread,
+                run_command=run_command, open_thread=open_thread, revision="abc1234",
             ),
         )
 
@@ -439,6 +439,7 @@ def test_status_in_a_thread(tmp_path):
     assert "DeepSeek Flash (`deepseek-proxy/deepseek-flash`, the default)" in text
     assert "**Effort:** the model default" in text and "**Agent:** build (the default)" in text
     assert "**State:** idle" in text and "none yet" in text
+    assert text.endswith("**Version:** opencord `abc1234`")
 
     h.entry.update(sessionId="ses_1", model=PRO, effort="max", agent="plan")
     h.queue.busy = 3
@@ -461,6 +462,7 @@ def test_status_in_the_main_channel_shows_the_defaults(tmp_path):
     text, private = h.run("status", CHANNEL).followup.sent[0]
     assert private and text.startswith("New threads start with:")
     assert "**Effort:** low" in text and "1 known, 1 working" in text
+    assert text.endswith("**Version:** opencord `abc1234`")
 
 
 def test_help_is_private_fits_one_message_and_names_every_command(tmp_path):

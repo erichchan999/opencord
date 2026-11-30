@@ -63,6 +63,7 @@ class Context:
     ensure_session: Callable  # async (channel, entry) -> session id, creating or replacing one if needed
     run_command: Callable  # async (channel, entry, name, arguments), follows it like a prompt
     open_thread: Callable  # async (channel, name, starter text) -> a new thread in that channel
+    revision: str = "unknown"  # the opencord commit running, shown by /status
 
 
 def session_title(name):
@@ -442,7 +443,7 @@ def setup(tree, ctx):
 
     # ------------------------------------------------------------ lookups
 
-    @tree.command(name="status", description="Show this thread's model, effort, agent and how full its context is.")
+    @tree.command(name="status", description="Show this thread's model, effort, agent, context use and the running version.")
     @app_commands.guild_only()
     async def status(interaction: discord.Interaction):
         where, target = await scope_of(interaction)
@@ -473,6 +474,7 @@ def setup(tree, ctx):
                 lines.append(f"**Session:** `{session_id}`")
             else:
                 lines.append("**Session:** none yet. One starts with the next message.")
+        lines.append(f"**Version:** opencord `{ctx.revision}`")
         await interaction.followup.send("\n".join(lines), ephemeral=True, allowed_mentions=NO_MENTIONS)
 
     @tree.command(name="help", description="List what I can do and the commands I understand.")
