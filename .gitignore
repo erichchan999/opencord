@@ -1,3 +1,5 @@
 # Real keys and tokens. Placeholders live in secrets.example/.
 secrets/
+# The host deploy.ps1 deploys to.
+.deploy-target
 __pycache__/

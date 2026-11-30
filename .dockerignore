@@ -6,6 +6,9 @@
 !compose.yaml
 !start.sh
 !start.ps1
+!deploy.sh
+!deploy.ps1
+!backup.sh
 !.gitattributes
 !.gitignore
 !discord-bridge

@@ -76,6 +76,23 @@ The bridge and the proxy each read only their own file in `secrets/`, so neither
 
 On Windows, `.\start.ps1` does the same, with `-Status`, `-Logs` and `-Stop`. If PowerShell says running scripts is disabled, run `powershell -ExecutionPolicy Bypass -File .\start.ps1` instead.
 
+### Running it on another machine
+
+To develop on Windows while the bot runs on another machine (the host, such as a Raspberry Pi), give each one its own Discord bot. The host runs the real one. Your machine runs a second app, set up the same way and enabled only in a private test channel. If both used one token, every message would get two replies.
+
+Set the host up as above, with an SSH key login from your machine. Put the host in `.deploy-target` as `user@host`, adding `:folder` if the clone isn't `~/opencord`. Then:
+
+```powershell
+.\deploy.ps1                # deploy the latest main from GitHub
+.\deploy.ps1 -Ref <commit>  # deploy another pushed commit or branch, such as an older one to roll back
+.\deploy.ps1 -Status        # show what the host runs
+.\deploy.ps1 -Logs          # follow the host's logs
+```
+
+Only pushed commits can be deployed. The host builds the images and runs the unit tests while the bot keeps running. It then waits until no request is in progress (`-Force` skips this), restarts, and goes back to the previous commit if the bot doesn't come back up. The host does this in `deploy.sh`, which you can also run there directly.
+
+`backup.sh` archives the three volumes and keeps the last 7. Its first lines show how to run it nightly with cron and how to restore.
+
 ## Using it
 
 - **New request:** @mention the bot in an enabled channel. It opens a thread, and every message in that thread continues the same session.
